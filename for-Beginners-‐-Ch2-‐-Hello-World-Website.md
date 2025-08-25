@@ -17,8 +17,8 @@
 ## Django Architecture
 ![django_architecture](https://github.com/user-attachments/assets/d34343f4-7463-4067-8990-9f1d1f61f321)
 1. **URL Dispatcher** (*`urls.py`*) searches through the "configured URL patterns" and stops at the first matching View.
-2. **View** (*`views.py`) assembles the requested data and styling before generating an HTTP Response back to the browser.
-3. **Model** (`model.py`) defines database tables, behaviours, and supports queries from the Database, this data is then sent back to the View, which in most cases then sends it to a Template for rendering.
+2. **View** (*`views.py`*) assembles the requested data and styling before generating an HTTP Response back to the browser.
+3. **Model** (*`model.py`*) defines database tables, behaviours, and supports queries from the Database, this data is then sent back to the View, which in most cases then sends it to a Template for rendering.
 4. **Template** is primarily an HTML file but can be in any text-based format (XML, JSON)
 
 ## Model-View-Template *(+URL)* vs Model-View-Controller
