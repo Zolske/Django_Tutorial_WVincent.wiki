@@ -103,24 +103,38 @@ To apply the changes to the DB from the migration files, user the `migrate` comm
 ```
 
 ### Apps
-The "**Project**" is the base of the application, which itself contains "**built-in**" apps (*auth,...*).  
-The "**App**" functions as a module which extends the functionality of the project, its root directory can be placed into any other project.
+The "**Project**" is the base of the application, which itself contains "**built-in apps**" (*admin, auth,...*).  
+The "**App**" functions as a module which extends the functionality of the project, its root directory can be placed into any other project. Separate any functionality of the Website into Apps.  
+
+#### Creating an App
+Run the following command from the root of your project's directory (*not the root of the "Django Project"*).
 ```bash
 (.venv) $ python3 manage.py startapp my_app   # create app with the name 'my_app'
 (.venv) $ tree
 ├── db.sqlite3
-├── django_project     # django "project" named 'django_project'
+├── django_project        # django "project" named 'django_project'
 │   ├── ...
 ├── manage.py
-├── my_app             # django "app" named 'my_app'
-    ├── migrations
+├── my_app                # django "app" named 'my_app'
+    ├── migrations        # keeps track of any changes 'models.py' to stays in sync with our DB
     │   └── __init__.py
     ├── __init__.py
-    ├── admin.py
-    ├── apps.py
-    ├── models.py
+    ├── admin.py          # is a configuration file for the built-in Django Admin app
+    ├── apps.py           # is a configuration file for the app itself
+    ├── models.py         # is where we define our database models, which Django automatically
+    │                     # translates into database tables
     ├── tests.py
     ├── urls.py
-    └── views.py
+    └── views.py          # is where we handle the request/response logic for our web app
 ```
-
+### Connecting the "App" to the "Project"
+Django does not know by default about the app, you need to add it to the settings.
+```bash
+# django_project/settings.py
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    # ... some more "built-in apps" ...
+    "my_app",             # add name of the app at the bottom of the list, remember ',' at the end!
+]
+```
