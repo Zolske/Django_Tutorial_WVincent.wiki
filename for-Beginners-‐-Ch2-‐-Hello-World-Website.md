@@ -50,7 +50,7 @@ $ .venv\Scripts\Activate.ps1              # activate virtual environment
 ```
 
 ## PyPI (Python Package Index)
-PyPI is the central location for all Python projects.
+PyPI is the central location for all Python projects, including Django itself.
 
 ```bash
 $ sudo apt-get install python3-pip        # install latest pip version
