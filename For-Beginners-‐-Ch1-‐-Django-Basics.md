@@ -63,7 +63,7 @@ $ sudo apt update && sudo apt upgrade     # update/upgrade all packages on Linux
 ```
 
 ### Create A Django Project
-Create a project with the name `django_project` in the current `.` directory, without creating the unnecessary subdirectory of `django_project`.
+Create a "**project**" with the name `django_project` in the current `.` directory, without creating the unnecessary subdirectory of `django_project`.
 ```bash
 (.venv) $ django-admin startproject django_project .
 ```
@@ -78,25 +78,49 @@ After running the server for the first time, a local SQLite database is created.
 
 ### Django's Project structure
 ```bash
-$ tree
-├── django_project     # django's project name
+$ tree -a -L 2         # '-a' all, '-L 2' two levels deep
+├── db.sqlite3         # created after the local development server is run for the first time
+├── django_project     # django "project" named 'django_project'
 │   ├── __init__.py    # indicates to Pythan that the folder contains packages
 |   ├── asgi.py        # configures an optional "Asynchronous Server Gateway Interface" application
 │   ├── settings.py    # controls our Django project's overall settings
 │   ├── urls.py        # tells Django which pages to build in response to a browser or URL request
 │   └── wsgi.py        # configures a "Web Server Gateway Interface" application, Django's default setting
-├── db.sqlite3         # created after the local development server is run for the first time
 ├── manage.py          # not part of Django project, execute various Django management commands,
-                       # such as running the local web server or creating a new app
+│                      # such as running the local web server or creating a new app
+├── .venv              # hidden folder containing the 'virtual environment'
+│   ├── ...
 ```
 
 ### Migrations
 Migrations are special scripts Django creates automatically to track changes to the database.  
 As a project grows over time, there are often many changes to the Django database models that define the structure of a database and all its tables. The Django migrations framework allows developers to track changes over time and change the database to match the configurations within a specific migrations file.
 
-Django includes several built-in apps (*admin, auth, ...*) that make changes to the database after creating the project for the first time.  
+Django includes several "**built-in apps**" (*admin, auth, ...*) that make changes to the database after creating the project for the first time.  
 To apply the changes to the DB from the migration files, user the `migrate` command.
 ```bash
 (.venv) $ python3 manage.py migrate   # applies the changes from the migration to the DB
+```
+
+### Apps
+The "**Project**" is the base of the application, which itself contains "**built-in**" apps (*auth,...*).  
+The "**App**" functions as a module which extends the functionality of the project, its root directory can be placed into any other project.
+```bash
+(.venv) $ python3 manage.py startapp my_app   # create app with the name 'my_app'
+(.venv) $ tree
+├── db.sqlite3
+├── django_project     # django "project" named 'django_project'
+│   ├── ...
+├── manage.py
+├── my_app             # django "app" named 'my_app'
+    ├── migrations
+    │   └── __init__.py
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    ├── urls.py
+    └── views.py
 ```
 
