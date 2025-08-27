@@ -127,7 +127,7 @@ Run the following command from the root of your project's directory (*not the ro
     ├── urls.py
     └── views.py          # is where we handle the request/response logic for our web app
 ```
-### Connecting the "App" to the "Project"
+#### Connecting the "App" to the "Project"
 Django does not know by default about the app, you need to add it to the settings.
 ```bash
 # django_project/settings.py
