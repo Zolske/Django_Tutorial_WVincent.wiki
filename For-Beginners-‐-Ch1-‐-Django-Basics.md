@@ -1,4 +1,4 @@
-# for Beginners - Ch2 - Hello World Website
+# For Beginners ‐ Ch1 ‐ Django Basics
 
 ## How a website request works 
 1. you enter the domain name into the browser's search bar, *e.g. www.google.com*
@@ -71,7 +71,7 @@ Create a project with the name `django_project` in the current `.` directory, wi
 ```
 
 ### The Development Server
-Django includes a built-in, lightweight local development web server. 
+Django includes a built-in, lightweight local development web server.  
 The server runs on port 8000 on the IP address 127.0.0.1, which is known as the "loop back address" because no data is sent from our computer (host) to the local network or internet; instead, it is "looped back" on itself so the computer sending the data becomes the recipient.
 ```bash
 (.venv) $ python3 manage.py runserver             # press "CTRL + C" to stops the server
