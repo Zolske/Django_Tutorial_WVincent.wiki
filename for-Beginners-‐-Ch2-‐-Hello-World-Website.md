@@ -21,7 +21,7 @@
 3. **Model** (*`model.py`*) defines database tables, behaviours, and supports queries from the Database, this data is then sent back to the View, which in most cases then sends it to a Template for rendering.
 4. **Template** is primarily an HTML file but can be in any text-based format (XML, JSON)
 
-## Model-View-Template *(+URL)* vs Model-View-Controller
+### Model-View-Template *(+URL)* vs Model-View-Controller
 
 ||M-V-T *+U*|M-V-C|
 |---|---|---|
@@ -30,3 +30,75 @@
 |**Template**|Presents the data as HTML with optional CSS, JavaScript, and static assets|**NO**: *is analogous to the "Template" in Django*|
 |**URL Configuration**|Regular expression components configured to a View|---|
 |**Controller**|**NO**: *is divided into a Django "View" and "URL dispatcher"*|Accepts user input and performs application-specific logic|
+
+## Virtual Environments
+Creates an independent environment in which app packages and libraries are isolated from the rest of the OS!  
+**Always install and upgrade from within your project's virtual environment!**  
+Depending on your terminal setup, you may see the name you gave to your virtual environment prefixed to your prompt, *e.g. `(.venv)` which is the conventional name*.
+
+```bash
+# Linux
+$ python3 -m venv .venv                   # create virtual environment named .venv
+$ source .venv/bin/activate               # activate virtual environment
+
+# Windows
+$ python -m venv .venv                    # create virtual environment named .venv
+$ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+$ .venv\Scripts\Activate.ps1              # activate virtual environment
+
+(.venv) $ deactivate                      # deactivate virtual environment in Linux and Windows
+```
+
+## PyPI (Python Package Index)
+PyPI is the central location for all Python projects.
+
+```bash
+$ sudo apt-get install python3-pip        # install latest pip version
+$ sudo apt update && sudo apt upgrade     # update/upgrade all packages on Linux
+```
+## Django
+
+### Install Django
+1. Activate your project's virtual environment!
+```bash
+(.venv) $ python3 -m pip install django~=5.0.0    # '~=' install the latest of Django 5.0.x
+```
+
+### Create A Django Project
+Create a project with the name `django_project` in the current `.` directory, without creating the unnecessary subdirectory of `django_project`.
+```bash
+(.venv) $ django-admin startproject django_project .
+```
+
+### The Development Server
+Django includes a built-in, lightweight local development web server. 
+The server runs on port 8000 on the IP address 127.0.0.1, which is known as the "loop back address" because no data is sent from our computer (host) to the local network or internet; instead, it is "looped back" on itself so the computer sending the data becomes the recipient.
+```bash
+(.venv) $ python3 manage.py runserver             # press "CTRL + C" to stops the server
+```
+After running the server for the first time, a local SQLite database is created.
+
+### Django's Project structure
+```bash
+$ tree
+├── django_project     # django's project name
+│   ├── __init__.py    # indicates to Pythan that the folder contains packages
+|   ├── asgi.py        # configures an optional "Asynchronous Server Gateway Interface" application
+│   ├── settings.py    # controls our Django project's overall settings
+│   ├── urls.py        # tells Django which pages to build in response to a browser or URL request
+│   └── wsgi.py        # configures a "Web Server Gateway Interface" application, the default setting for Django
+├── db.sqlite3         # created after the local development server is run for the first time
+├── manage.py          # not part of Django project, execute various Django management commands,
+                       # such as running the local web server or creating a new app
+```
+
+### Migrations
+Migrations are special scripts Django creates automatically to track changes to the database.  
+As a project grows over time, there are often many changes to the Django database models that define the structure of a database and all its tables. The Django migrations framework allows developers to track changes over time and change the database to match the configurations within a specific migrations file.
+
+Django includes several built-in apps (*admin, auth, ...*) that make changes to the database after creating the project for the first time.  
+To apply the changes to the DB from the migration files, user the `migrate` command.
+```bash
+(.venv) $ python3 manage.py migrate   # applies the changes from the migration to the DB
+```
+
