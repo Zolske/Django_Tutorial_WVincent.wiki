@@ -84,7 +84,7 @@ $ tree
 |   ├── asgi.py        # configures an optional "Asynchronous Server Gateway Interface" application
 │   ├── settings.py    # controls our Django project's overall settings
 │   ├── urls.py        # tells Django which pages to build in response to a browser or URL request
-│   └── wsgi.py        # configures a "Web Server Gateway Interface" application, the default setting for Django
+│   └── wsgi.py        # configures a "Web Server Gateway Interface" application, default setting for Django
 ├── db.sqlite3         # created after the local development server is run for the first time
 ├── manage.py          # not part of Django project, execute various Django management commands,
                        # such as running the local web server or creating a new app
