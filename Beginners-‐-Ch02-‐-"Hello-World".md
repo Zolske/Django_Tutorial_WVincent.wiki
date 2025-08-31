@@ -38,7 +38,7 @@ from hello_world.views import home_page_view  # import the view, submit extensio
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # add the path "" (is root) and the View function which will be when requested
+    # add the path "" (is root) and the View function which will be called when requested
     path("", home_page_view),
 ]
 ```
