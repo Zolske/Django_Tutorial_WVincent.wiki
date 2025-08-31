@@ -1,4 +1,4 @@
-This chapter covers the very basics of Django and how to setup a project.
+This chapter covers the very basics of Django and how to set up a project.
 
 ## How a website request works 
 1. you enter the domain name into the browser's search bar, *e.g. www.google.com*
