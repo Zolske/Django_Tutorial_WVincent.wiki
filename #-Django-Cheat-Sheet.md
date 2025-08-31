@@ -15,5 +15,6 @@ Remember to activate the virtual environment!
 |`django-admin startproject django_project .`|create a Django "**project**" in the current `.` directory named "django_project", without subdirectory|
 |`python3 manage.py runserver `|run local dev server, "`CTRL` + `C`" to stop|
 |`python3 manage.py migrate`|applies the changes from the migration to the DB|
+|`python3 manage.py startapp my_app`|create an "**app**" named "my_app"|
 
 
