@@ -44,6 +44,7 @@ urlpatterns = [
 ```
 
 ## Add an App to the "Django Project"
+Alle requests land in `hello_world/urls.py`, they need to be redirected to the app `hello_world_app/urls.py`
 1. Create the app `hello_world_app` in the root of your project (*above `hello_world`*):
 ```bash
 (.venv) $ python3 manage.py startapp hello_world_app
