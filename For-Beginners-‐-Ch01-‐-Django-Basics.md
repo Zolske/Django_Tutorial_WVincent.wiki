@@ -107,7 +107,7 @@ The "**Project**" is the base of the application, which itself contains "**built
 The "**App**" functions as a module which extends the functionality of the project, its root directory can be placed into any other project. Separate any functionality of the Website into Apps.  
 
 #### Creating an App
-Run the following command from the root of your project's directory (*not the root of the "Django Project"*).
+Run the following command **above** your "Django project" directory.
 ```bash
 (.venv) $ python3 manage.py startapp my_app   # create app with the name 'my_app'
 (.venv) $ tree
@@ -123,8 +123,8 @@ Run the following command from the root of your project's directory (*not the ro
     ├── apps.py           # is a configuration file for the app itself
     ├── models.py         # is where we define our database models, which Django automatically
     │                     # translates into database tables
-    ├── tests.py
-    ├── urls.py
+    ├── tests.py          # is for app-specific tests
+    ├── urls.py           # need to be created manually, connect url requests to the View
     └── views.py          # is where we handle the request/response logic for our web app
 ```
 #### Connecting the "App" to the "Project"
@@ -138,3 +138,31 @@ INSTALLED_APPS = [
     "my_app",             # add name of the app at the bottom of the list, remember ',' at the end!
 ]
 ```
+
+### URL Dispatcher `urls.py`
+All request to Django land in the "**project's**-`urls.py`" file.  
+The request can then be matched with the "view-function" which is imported from the project's `view.py` file.  
+Or redirected to an "**app**-`urls.py`" file, from where it then is matched with the app's "view-function" (*remember to manually create the app's `urls.py` file*).
+
+### View `view.py`
+A view is a Python function that accepts a Web request and returns a Web response.  
+The response can be the HTML contents of a Web page, a redirect, a 404 error, an image, or almost anything.  
+When a web page is requested, Django automatically creates a `HttpRequest` object that contains metadata about the request. Then Django loads the appropriate view, passing `HttpRequest` as the first parameter to the view function. The view is ultimately responsible for returning an `HttpResponse` object.
+
+### Git / requirements.txt
+It is best practice to NOT include the virtual environment (*e.g. `.venv`*) into Git source control because it increases the size of the repo.  
+Create a `requirements.txt` file which can be used to install dependencies manually after downloading the repo.  
+
+1. Create or add to the `.gitignore` file, the name of the virtual environment to exclude it from version control:
+```bash
+$ echo ".venv" >> .gitignore
+```
+2. Create the `requirements.txt` file, while the virtual environment is active:  
+```bash
+(.venv) $ pip freeze > requirements.txt
+```
+3. To install dependencies from a `requirements.txt` file after downloading repo:
+```bash
+(.venv) $  pip install -r requirements.txt   # remember to activate .venv
+```
+
