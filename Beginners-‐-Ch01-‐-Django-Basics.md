@@ -1,3 +1,5 @@
+This chapter covers the very basics of Django and how to setup a project.
+
 ## How a website request works 
 1. you enter the domain name into the browser's search bar, *e.g. www.google.com*
 2. the browser looks up the unique "**I**nternet **P**rotocol" address for the domain name via the "**D**omain **N**anme **S**ystem",  
