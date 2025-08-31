@@ -154,12 +154,15 @@ The response can be the HTML contents of a Web page, a redirect, a 404 error, an
 When a web page is requested, Django automatically creates a `HttpRequest` object that contains metadata about the request. Then Django loads the appropriate view, passing `HttpRequest` as the first parameter to the view function. The view is ultimately responsible for returning an `HttpResponse` object.
 
 ### Git and `requirements.txt`
-It is best practice to NOT include the virtual environment (*e.g. `.venv`*) into Git source control because it increases the size of the repo.  
-Create a `requirements.txt` file which can be used to install dependencies manually after downloading the repo.  
-
-1. Create or add to the `.gitignore` file, the name of the virtual environment to exclude it from version control:
+It is best practice NOT to include certain files/directories:  
+- the virtual environment (*e.g. `.venv`*) to keep the repo size small  
+   - Create a `requirements.txt` file, which can be used to install dependencies manually after downloading the repo. 
+- the `__pycache__` directory contains compiled byte code to speed up execution, but is recreated if missing
+- the `db.sqlite3` database directory, which can contain confidential information and would be difficult to roll back with git 
+ 
+1. Create or add to the `.gitignore` file, and list all files that you want to exclude from version control:
 ```bash
-$ echo ".venv" >> .gitignore
+$ echo ".venv/\n__pycache__/\ndp.sqlite3" >> .gitignore     # '\n' create a new line
 ```
 2. Create the `requirements.txt` file, while the virtual environment is active:  
 ```bash
