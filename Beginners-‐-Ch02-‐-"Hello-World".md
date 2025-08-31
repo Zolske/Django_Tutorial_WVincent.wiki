@@ -30,7 +30,7 @@ def home_page_view(request):
 
 ### Connect the "Django Project" "Urls" to the "View"
 1. Add the following code to `urls.py` so that Django knows which View should be returned when the root-url is requested:
-```pyhton
+```python
 # hello_world/urls.py
 from django.contrib import admin
 from django.urls import path
