@@ -1,5 +1,6 @@
 
 In This chapter, we create a simple "Hello World" project with an app to demonstrate how a Django project is set up and the "Urls" are connected to the "View".  
+*See [`beginners-ch02-hello_world`](https://github.com/Zolske/Django_Tutorial_WVincent/tree/beginners-ch02-hello_world) branch for full code example.*
 
 ## Setup
 ### Create Virtual Environment and activate it
