@@ -149,7 +149,7 @@ A view is a Python function that accepts a Web request and returns a Web respons
 The response can be the HTML contents of a Web page, a redirect, a 404 error, an image, or almost anything.  
 When a web page is requested, Django automatically creates a `HttpRequest` object that contains metadata about the request. Then Django loads the appropriate view, passing `HttpRequest` as the first parameter to the view function. The view is ultimately responsible for returning an `HttpResponse` object.
 
-### Git / requirements.txt
+### Git and `requirements.txt`
 It is best practice to NOT include the virtual environment (*e.g. `.venv`*) into Git source control because it increases the size of the repo.  
 Create a `requirements.txt` file which can be used to install dependencies manually after downloading the repo.  
 
@@ -159,7 +159,7 @@ $ echo ".venv" >> .gitignore
 ```
 2. Create the `requirements.txt` file, while the virtual environment is active:  
 ```bash
-(.venv) $ pip freeze > requirements.txt
+(.venv) $ pip freeze > requirements.txt      # remember to activate .venv
 ```
 3. To install dependencies from a `requirements.txt` file after downloading repo:
 ```bash
