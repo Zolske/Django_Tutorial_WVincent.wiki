@@ -34,7 +34,7 @@ def home_page_view(request):
 # hello_world/urls.py
 from django.contrib import admin
 from django.urls import path
-from hello_world.views import home_page_view  # import the view, submit extension '.py'
+from hello_world.views import home_page_view  # import the view, omit extension '.py'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
