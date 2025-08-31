@@ -162,7 +162,7 @@ It is best practice NOT to include certain files/directories:
  
 1. Create or add to the `.gitignore` file, and list all files that you want to exclude from version control:
 ```bash
-$ echo ".venv/\n__pycache__/\ndp.sqlite3" >> .gitignore     # '\n' create a new line
+$ echo ".venv/\n__pycache__/\ndp.sqlite3" >> .gitignore     # '\n' new line
 ```
 2. Create the `requirements.txt` file, while the virtual environment is active:  
 ```bash
