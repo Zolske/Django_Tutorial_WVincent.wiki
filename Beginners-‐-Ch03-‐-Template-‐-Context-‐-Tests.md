@@ -8,7 +8,6 @@
 ```python
 # pages/urls.py
 from django.urls import path
-
 from .views import home_page_view, about_page_view  # import views
 
 urlpatterns = [
@@ -24,21 +23,24 @@ from django.urls import path, include  # import 'include'
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", include("pages.urls")),  # redirect to 'pages/urls.py'
+    path("", include("pages.urls")),   # redirect to 'pages/urls.py'
 ]
 ```
-4. update the "app-view" `pages/views.py`:
+5. update the "app-view" `pages/views.py`:
 ```python
 # pages/views.py
 from django.http import HttpResponse
 from django.shortcuts import render
 
 
-def home_page_view(request):                  # view function return string
+def home_page_view(request):           # view function return string
     return HttpResponse("Homepage")
 
 
-def about_page_view(request):                  # view function return html page
+def about_page_view(request):          # view function return html page
     return render(request, "pages/about.html")
 ```
+## Django Templates
 
+### The Template Language
+Django uses templates to create static content and a special syntax for inserting dynamic content.
