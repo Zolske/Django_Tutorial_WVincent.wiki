@@ -153,7 +153,7 @@ A view is a Python function that accepts a Web request and returns a Web respons
 The response can be the HTML contents of a Web page, a redirect, a 404 error, an image, or almost anything.  
 When a web page is requested, Django automatically creates a `HttpRequest` object that contains metadata about the request. Then Django loads the appropriate view, passing `HttpRequest` as the first parameter to the view function. The view is ultimately responsible for returning an `HttpResponse` object.
 
-### Git and `requirements.txt`
+### Git, `.gitignore` and `requirements.txt`
 It is best practice NOT to include certain files/directories:  
 - the virtual environment (*e.g. `.venv`*) to keep the repo size small  
    - Create a `requirements.txt` file, which can be used to install dependencies manually after downloading the repo. 
