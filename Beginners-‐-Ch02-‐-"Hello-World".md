@@ -105,7 +105,7 @@ urlpatterns = [
 `Hello, World, from 'Hello World App'!`
 
 ## Git and Requirements file 
-1. Initialize and Git:
+1. Initialize a Git repository:
 ```bash
 (.venv) $ init git
 ```
