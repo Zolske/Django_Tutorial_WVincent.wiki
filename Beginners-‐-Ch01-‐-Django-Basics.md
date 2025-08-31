@@ -44,6 +44,8 @@ $ python -m venv .venv                    # create virtual environment named .ve
 $ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 $ .venv\Scripts\Activate.ps1              # activate virtual environment
 
+$ pip -V                                  # check if not sure, should be on the path of your project
+
 (.venv) $ deactivate                      # deactivate virtual environment in Linux and Windows
 ```
 
