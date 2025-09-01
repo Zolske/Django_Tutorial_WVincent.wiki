@@ -1,4 +1,8 @@
-// TODO
+// TODO: add new commands to cheatsheet
+In this chapter, we create a website with a template (HTML) which uses variables from the context.
+We also implement some simple tests to check if the path to the two pages is correct.  
+
+*You can find the code in the [beginners-ch03-template_context_test](https://github.com/Zolske/Django_Tutorial_WVincent/tree/beginners-ch03-template_context_tests) branch.*
 
 ## Initial set up
 [*see previous chapter for "how to"*](https://github.com/Zolske/Django_Tutorial_WVincent/wiki/Beginners-%E2%80%90-Ch02-%E2%80%90-%22Hello-World%22)
