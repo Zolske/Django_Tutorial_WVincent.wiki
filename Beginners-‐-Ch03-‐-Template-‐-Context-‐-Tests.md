@@ -1,4 +1,5 @@
-// TODO: add new commands to cheatsheet
+// TODO: add new commands to cheatsheet  
+
 In this chapter, we create a website with a template (HTML) which uses variables from the context.
 We also implement some simple tests to check if the path to the two pages is correct.  
 
