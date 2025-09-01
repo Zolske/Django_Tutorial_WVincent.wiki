@@ -126,9 +126,9 @@ class AboutpageTests(SimpleTestCase):
         response = self.client.get("/about/")
         self.assertEqual(response.status_code, 200)
 ```
-- Run the tests with the command `python3 manager.py test`
+- Run the tests with the command `python3 manage.py test`
 ```bash
-(.venv) $ python3 manager.py test                 # stop with 'Ctrl + C'
+(.venv) $ python3 manage.py test                 # stop with 'Ctrl + C'
 Found 2 test(s).
 System check identified no issues (0 silenced).
 ..
