@@ -49,7 +49,7 @@ In Django, `render()` is a shortcut function that combines:
 2. Filling it with context data
 3. Returning an `HttpResponse` object  
 
-So instead of writing multiple lines to load a template, pass it context, and return a response, `render()` does all of that in one step.  
+Instead of writing multiple lines to load a template, pass it context, and return a response, `render()` does all of that in one step.  
 
 **Syntax**:  
 `render(request, template_name, context=None, content_type=None, status=None, using=None)`
@@ -76,7 +76,7 @@ Content within `{% comment %}` and `{% endcomment %}` will not be displayed on t
 {% endcomment %}
 ```
 
-#### Template Context
+## Template Context
 Whenever a Django template is rendered, a context is also created. This context is a dictionary-like object with variable names for keys and variable values as values. When you render a template with a given context, every key in the context dictionary becomes a variable in the template that you can access and use.
 ```python
 # pages/views.py
@@ -88,10 +88,53 @@ def about_page_view(request):
     }
     return render(request, "pages/about.html", context) 
 ```
-To display the context in our template, the syntax for variables is to surround the variable name with brackets `{}`, *e.g. `{{ name }}` will be rendered as `Alice`*
+To display the context in our template, the syntax for variables is to surround the variable name with brackets `{}`, *e.g. `{{ name }}` will be rendered as `Alice`*.  
+Create the following HTML file and inspect the result after running the dev server:
 ```html
 <!-- pages/templates/pages/about.html -->
 <h1>About page</h1>
 <p>My name is {{ name }}, and I am  {{ age }} years old.</p>
 ```
 
+## Tests
+- **Unit tests** check a piece of functionality in isolation. They run faster and are easier to maintain.
+- **Integration tests** check multiple linked pieces. They run slower and are harder to maintain, because a failure can come from multiple sources.  
+
+The Python standard library contains a built-in testing framework called [unittest](https://docs.python.org/3/library/unittest.html) that uses [TestCase](https://docs.python.org/3/library/unittest.html#unittest.TestCase) instances and a long list of [assert methods](https://docs.python.org/3/library/unittest.html#assert-methods) to check for and report failures.  
+Django's testing framework provides several extensions on top of Python. For example, several Django-specific [additional assertions](https://docs.djangoproject.com/en/5.0/topics/testing/tools/#assertions), and four test case classes:
+- [SimpleTestCase](https://docs.djangoproject.com/en/5.0/topics/testing/tools/#simpletestcase), *is used when a database is unnecessary*
+- [TestCase](https://docs.djangoproject.com/en/5.0/topics/testing/tools/#testcase), *is used when you want to test the database*
+- [TransactionTestCase](https://docs.djangoproject.com/en/5.0/topics/testing/tools/#transactiontestcase), *is helpful to test [database transactions](https://docs.djangoproject.com/en/5.0/topics/db/transactions/) directly*
+- [LiveServerTestCase](https://docs.djangoproject.com/en/5.0/topics/testing/tools/#django.test.LiveServerTestCase), *launches a live server thread for testing with browser-based tools like Selenium*
+
+**Note**: methods in "unittest" and "django.test" are written in camelCase rather than the more Pythonic snake_case pattern. 
+
+- Save your tests in the apps `tests.py` file.
+
+- The following tests check the two URLs for the websites return the 200 status codes.
+```python
+# pages/tests.py
+from django.test import SimpleTestCase
+
+class HomepageTests(SimpleTestCase):
+    def test_url_exists_at_correct_location(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+
+class AboutpageTests(SimpleTestCase):
+    def test_url_exists_at_correct_location(self):
+        response = self.client.get("/about/")
+        self.assertEqual(response.status_code, 200)
+```
+- Run the tests with the command `python3 manager.py test`
+```bash
+(.venv) $ python3 manager.py test                 # stop with 'Ctrl + C'
+Found 2 test(s).
+System check identified no issues (0 silenced).
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+```
+*If you see an error such as AssertionError: 301 != 200, you likely forgot to add the trailing slash to "/about" above. The web browser knows to add a slash if not provided automatically, but that causes a 301 redirect, not a 200 success response!*
