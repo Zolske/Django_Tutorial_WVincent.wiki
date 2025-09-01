@@ -94,7 +94,7 @@ def about_page_view(request):
     return render(request, "pages/about.html", context) 
 ```
 To display the context in our template, the syntax for variables is to surround the variable name with brackets `{}`, *e.g. `{{ name }}` will be rendered as `Alice`*.  
-Create the following HTML file and inspect the result after running the dev server:
+Create the following HTML file `pages/templates/pages/about.html` and inspect the result after running the dev server:
 ```html
 <!-- pages/templates/pages/about.html -->
 <h1>About page</h1>
