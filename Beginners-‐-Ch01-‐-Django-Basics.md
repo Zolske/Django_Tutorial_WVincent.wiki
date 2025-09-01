@@ -164,6 +164,7 @@ It is best practice NOT to include certain files/directories:
 ```bash
 $ echo ".venv/\n__pycache__/\ndp.sqlite3" >> .gitignore     # '\n' new line
 ```
+*Note: `/` at the end of a directory name in `.gitignore` means that all directories, no matter where they are, are ignored, e.g. `no/` ignores -> `no/more/`, `before/no` (not `before` but `no`)*   
 2. Create the `requirements.txt` file, while the virtual environment is active:  
 ```bash
 (.venv) $ pip freeze > requirements.txt      # remember to activate .venv
